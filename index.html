@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enneagram Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0a0a;
+    color: #f0f0f0;
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 580px;
+    width: 100%;
+    box-shadow: 0 0 80px rgba(0,0,0,0.9);
+  }
+  .card.wide { max-width: 640px; }
+  .label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #ffbe0b;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+  }
+  .meta {
+    display: flex;
+    gap: 24px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 28px;
+  }
+  .btn-primary {
+    background: #ffbe0b;
+    color: #0a0a0a;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.4);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    width: 100%;
+    margin-top: 20px;
+    transition: all 0.15s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); }
+  .progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #ffbe0b;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .q-num {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 14px;
+  }
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #fff;
+    margin-bottom: 30px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 11px 16px;
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover { border-color: rgba(255,190,11,0.5); background: rgba(255,190,11,0.06); color: #fff; }
+  .opt-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .back-btn {
+    background: none; border: none;
+    color: rgba(255,255,255,0.2);
+    font-size: 10px; letter-spacing: 0.12em;
+    cursor: pointer; margin-top: 18px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+  }
+  .back-btn:hover { color: rgba(255,255,255,0.5); }
+  .result-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+  .result-type { font-family: 'Playfair Display', serif; font-size: 30px; color: #fff; }
+  .result-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; }
+  .result-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 28px; }
+  .bars { display: flex; flex-direction: column; gap: 7px; margin-top: 24px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; }
+  .bar-label { width: 52px; font-size: 10px; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+  .bar-track { flex: 1; height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+  .bar-val { width: 20px; text-align: right; font-size: 10px; color: rgba(255,255,255,0.25); }
+  .centers {
+    margin-top: 22px;
+    padding: 14px 18px;
+    background: rgba(255,190,11,0.05);
+    border: 1px solid rgba(255,190,11,0.12);
+    border-radius: 10px;
+  }
+  .centers-title { font-size: 10px; letter-spacing: 0.12em; color: #ffbe0b; margin-bottom: 8px; text-transform: uppercase; }
+  .center-row { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+  .center-row span { color: rgba(255,255,255,0.75); }
+  #spider-container { display: flex; justify-content: center; }
+  .legend { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .legend-item { display: flex; align-items: center; gap: 4px; }
+  .legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .legend-text { font-size: 10px; color: rgba(255,255,255,0.35); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div id="screen-intro" class="card">
+  <div class="label">RHETI-Style Assessment</div>
+  <h1>Discover Your<br>Enneagram Type</h1>
+  <div class="subtitle">Answer 36 statements honestly. Rate how true each feels across your whole life — not just recently. There are no right or wrong answers.</div>
+  <div class="meta">
+    <span>36 QUESTIONS</span>
+    <span>~5 MIN</span>
+    <span>9 TYPES</span>
+  </div>
+  <button class="btn-primary" onclick="startTest()">Begin Assessment →</button>
+</div>
+
+<div id="screen-test" class="card hidden">
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="q-num" id="q-num"></div>
+  <div class="q-text" id="q-text"></div>
+  <div class="options" id="options"></div>
+  <button class="back-btn" id="back-btn" onclick="goBack()">← Back</button>
+</div>
+
+<div id="screen-result" class="card wide hidden">
+  <div class="label">Your Result</div>
+  <div class="result-header">
+    <div class="result-type" id="res-type"></div>
+    <div class="result-name" id="res-name"></div>
+  </div>
+  <div class="result-desc" id="res-desc"></div>
+  <div id="spider-container">
+    <canvas id="spider-canvas" width="300" height="300"></canvas>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="bars" id="bars"></div>
+  <div class="centers" id="centers"></div>
+  <button class="btn-ghost" onclick="retake()">Retake Test</button>
+</div>
+
+<script>
+const questions = [
+  { id:1,  text: "I feel a strong need to improve things and correct what is wrong.", type: 1 },
+  { id:2,  text: "I naturally anticipate what others need before they ask.", type: 2 },
+  { id:3,  text: "I focus intensely on achieving goals and being successful.", type: 3 },
+  { id:4,  text: "I often feel that something essential is missing from my life.", type: 4 },
+  { id:5,  text: "I prefer to observe and understand before getting involved.", type: 5 },
+  { id:6,  text: "I need to feel secure and test whether people are trustworthy.", type: 6 },
+  { id:7,  text: "I easily get excited about new ideas and possibilities.", type: 7 },
+  { id:8,  text: "I take charge naturally and don't like being controlled by others.", type: 8 },
+  { id:9,  text: "I try to avoid conflict and keep the peace around me.", type: 9 },
+  { id:10, text: "I hold myself to high standards and hate making mistakes.", type: 1 },
+  { id:11, text: "I find it hard to say no when people need help.", type: 2 },
+  { id:12, text: "I adjust how I present myself depending on who I'm with.", type: 3 },
+  { id:13, text: "I feel deeply, and my emotions can be intense and dramatic.", type: 4 },
+  { id:14, text: "I guard my privacy and need time alone to recharge.", type: 5 },
+  { id:15, text: "I often anticipate what could go wrong in a situation.", type: 6 },
+  { id:16, text: "I dislike dwelling on negative emotions or painful topics.", type: 7 },
+  { id:17, text: "I confront problems head-on and can be blunt with people.", type: 8 },
+  { id:18, text: "I struggle to know what I really want for myself.", type: 9 },
+  { id:19, text: "I feel uncomfortable when things are messy or out of order.", type: 1 },
+  { id:20, text: "I feel most fulfilled when I'm appreciated and needed by others.", type: 2 },
+  { id:21, text: "Being seen as competent and capable matters a lot to me.", type: 3 },
+  { id:22, text: "I feel most myself when I can express my unique perspective.", type: 4 },
+  { id:23, text: "I prefer depth over breadth — I'd rather know one thing deeply.", type: 5 },
+  { id:24, text: "I look for hidden motives and find it hard to fully trust people.", type: 6 },
+  { id:25, text: "I keep busy to avoid uncomfortable emotions.", type: 7 },
+  { id:26, text: "I find weakness in others (or myself) difficult to tolerate.", type: 8 },
+  { id:27, text: "I tend to go along with what others want to avoid disruption.", type: 9 },
+  { id:28, text: "I feel guilty when I'm not living up to my own principles.", type: 1 },
+  { id:29, text: "I give a lot to people but secretly hope they'll give back.", type: 2 },
+  { id:30, text: "Failure is deeply uncomfortable — I'd rather not try than fail publicly.", type: 3 },
+  { id:31, text: "I'm drawn to beauty, melancholy, and emotional depth in art.", type: 4 },
+  { id:32, text: "I'd rather gather information than make a premature decision.", type: 5 },
+  { id:33, text: "I seek reassurance from others when I'm facing uncertainty.", type: 6 },
+  { id:34, text: "I find ways to reframe difficult situations into something positive.", type: 7 },
+  { id:35, text: "I won't back down from a confrontation if I believe I'm right.", type: 8 },
+  { id:36, text: "I can lose myself in routines and forget what I truly care about.", type: 9 },
+];
+
+const typeNames = {
+  1:"The Reformer",2:"The Helper",3:"The Achiever",4:"The Individualist",
+  5:"The Investigator",6:"The Loyalist",7:"The Enthusiast",8:"The Challenger",9:"The Peacemaker"
+};
+const typeDescs = {
+  1:"Principled, purposeful, self-controlled, and perfectionistic.",
+  2:"Caring, interpersonal, generous, and people-pleasing.",
+  3:"Success-oriented, adaptable, driven, and image-conscious.",
+  4:"Sensitive, withdrawn, expressive, and dramatic.",
+  5:"Intense, cerebral, perceptive, and secretive.",
+  6:"Committed, security-oriented, anxious, and suspicious.",
+  7:"Busy, fun-loving, spontaneous, and scattered.",
+  8:"Powerful, dominating, self-confident, and confrontational.",
+  9:"Easygoing, self-effacing, receptive, and reassuring."
+};
+const typeColors = {
+  1:"#e63946",2:"#f4a261",3:"#2a9d8f",4:"#9b5de5",
+  5:"#0096c7",6:"#f77f00",7:"#ffbe0b",8:"#d62828",9:"#52b788"
+};
+const optColors = ["rgba(255,255,255,0.06)","rgba(255,190,11,0.18)","rgba(255,190,11,0.45)","#ffbe0b"];
+const optTextColors = ["rgba(255,255,255,0.4)","rgba(255,255,255,0.5)","#0a0a0a","#0a0a0a"];
+
+let answers = {};
+let current = 0;
+
+function show(id) {
+  ["screen-intro","screen-test","screen-result"].forEach(s => document.getElementById(s).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startTest() { current = 0; answers = {}; renderQuestion(); show("screen-test"); }
+function retake() { startTest(); }
+
+function renderQuestion() {
+  const q = questions[current];
+  const pct = (current / questions.length) * 100;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("q-num").textContent = "QUESTION " + (current+1) + " / " + questions.length;
+  document.getElementById("q-text").textContent = "\u201C" + q.text + "\u201D";
+  document.getElementById("back-btn").style.visibility = current > 0 ? "visible" : "hidden";
+
+  const opts = document.getElementById("options");
+  opts.innerHTML = "";
+  const labels = ["Not like me at all","Somewhat like me","Mostly like me","Very much like me"];
+  labels.forEach(function(label, i) {
+    const val = i + 1;
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    const dot = document.createElement("span");
+    dot.className = "opt-dot";
+    dot.style.background = optColors[i];
+    dot.style.color = optTextColors[i];
+    dot.textContent = val;
+    btn.appendChild(dot);
+    btn.appendChild(document.createTextNode(label));
+    btn.onclick = function() { selectAnswer(val); };
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(val) {
+  answers[questions[current].id] = val;
+  if (current + 1 < questions.length) { current++; renderQuestion(); }
+  else showResult();
+}
+
+function goBack() { if (current > 0) { current--; renderQuestion(); } }
+
+function computeScores() {
+  const scores = {};
+  for (let t = 1; t <= 9; t++) scores[t] = 0;
+  questions.forEach(function(q) { if (answers[q.id]) scores[q.type] += answers[q.id]; });
+  return scores;
+}
+
+function showResult() {
+  const scores = computeScores();
+  const entries = Object.entries(scores);
+  const top = entries.reduce(function(a,b) { return +a[1] >= +b[1] ? a : b; });
+  const topType = +top[0];
+
+  document.getElementById("res-type").textContent = "Type " + topType;
+  document.getElementById("res-name").textContent = typeNames[topType];
+  document.getElementById("res-name").style.color = typeColors[topType];
+  document.getElementById("res-desc").textContent = typeDescs[topType];
+
+  drawSpider(scores, topType);
+  drawLegend(scores, topType);
+  drawBars(scores);
+  drawCenters(scores);
+  show("screen-result");
+}
+
+function drawSpider(scores, topType) {
+  const canvas = document.getElementById("spider-canvas");
+  const ctx = canvas.getContext("2d");
+  const size = 300, cx = 150, cy = 150, radius = 105, max = 16;
+  const types = [1,2,3,4,5,6,7,8,9];
+  ctx.clearRect(0, 0, size, size);
+
+  function angle(i) { return (Math.PI * 2 * i / types.length) - Math.PI / 2; }
+  function pt(i, val) {
+    const r = (val / max) * radius;
+    return { x: cx + r * Math.cos(angle(i)), y: cy + r * Math.sin(angle(i)) };
+  }
+
+  [0.25, 0.5, 0.75, 1].forEach(function(level) {
+    ctx.beginPath();
+    types.forEach(function(_, i) {
+      const a = angle(i), r = level * radius;
+      if (i === 0) ctx.moveTo(cx + r*Math.cos(a), cy + r*Math.sin(a));
+      else ctx.lineTo(cx + r*Math.cos(a), cy + r*Math.sin(a));
+    });
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(255,255,255,0.07)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  types.forEach(function(_, i) {
+    const a = angle(i);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + radius * Math.cos(a), cy + radius * Math.sin(a));
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  ctx.beginPath();
+  types.forEach(function(t, i) {
+    const p = pt(i, scores[t] || 0);
+    if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = "rgba(255,190,11,0.15)";
+  ctx.fill();
+  ctx.strokeStyle = "#ffbe0b";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  types.forEach(function(t, i) {
+    const p = pt(i, scores[t] || 0);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, t === topType ? 7 : 4, 0, Math.PI * 2);
+    ctx.fillStyle = typeColors[t];
+    ctx.fill();
+    ctx.strokeStyle = "#0a0a0a";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const a = angle(i), lr = radius + 22;
+    const lx = cx + lr * Math.cos(a), ly = cy + lr * Math.sin(a);
+    ctx.font = (t === topType ? "bold " : "") + "11px monospace";
+    ctx.fillStyle = t === topType ? typeColors[t] : "rgba(255,255,255,0.45)";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(t, lx, ly);
+  });
+}
+
+function drawLegend(scores, topType) {
+  const legend = document.getElementById("legend");
+  legend.innerHTML = "";
+  for (let t = 1; t <= 9; t++) {
+    const item = document.createElement("div");
+    item.className = "legend-item";
+    const dot = document.createElement("div");
+    dot.className = "legend-dot";
+    dot.style.background = typeColors[t];
+    const txt = document.createElement("span");
+    txt.className = "legend-text";
+    txt.textContent = t + ": " + scores[t];
+    item.appendChild(dot);
+    item.appendChild(txt);
+    legend.appendChild(item);
+  }
+}
+
+function drawBars(scores) {
+  const sorted = Object.entries(scores).sort(function(a,b) { return b[1]-a[1]; });
+  const bars = document.getElementById("bars");
+  bars.innerHTML = "";
+  sorted.forEach(function(entry) {
+    const t = entry[0], s = entry[1];
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = '<div class="bar-label">Type ' + t + '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:0%;background:' + typeColors[t] + '" data-val="' + ((s/16)*100) + '"></div></div>' +
+      '<div class="bar-val">' + s + '</div>';
+    bars.appendChild(row);
+  });
+  setTimeout(function() {
+    document.querySelectorAll(".bar-fill").forEach(function(el) {
+      el.style.width = el.dataset.val + "%";
+    });
+  }, 50);
+}
+
+function drawCenters(scores) {
+  const centers = { Heart:[2,3,4], Head:[5,6,7], Body:[8,9,1] };
+  const el = document.getElementById("centers");
+  el.innerHTML = '<div class="centers-title">Centers of Intelligence</div>';
+  Object.entries(centers).forEach(function(entry) {
+    const name = entry[0], types = entry[1];
+    const total = types.reduce(function(a,t) { return a + (scores[t]||0); }, 0);
+    const row = document.createElement("div");
+    row.className = "center-row";
+    row.innerHTML = '<span>' + name + '</span> (types ' + types.join(", ") + '): ' + total + ' pts';
+    el.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
