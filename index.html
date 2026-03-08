@@ -7,170 +7,68 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: #0a0a0a;
-    color: #f0f0f0;
-    font-family: 'DM Mono', monospace;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1rem;
-  }
-  .card {
-    background: #111;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
-    padding: 2.5rem;
-    max-width: 580px;
-    width: 100%;
-    box-shadow: 0 0 80px rgba(0,0,0,0.9);
-  }
-  .card.wide { max-width: 640px; }
-  .label {
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #ffbe0b;
-    margin-bottom: 8px;
-  }
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    color: #fff;
-    margin-bottom: 14px;
-    line-height: 1.2;
-  }
-  .subtitle {
-    font-size: 13px;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.45);
-    margin-bottom: 24px;
-  }
-  .meta {
-    display: flex;
-    gap: 24px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: rgba(255,255,255,0.2);
-    margin-bottom: 28px;
-  }
-  .btn-primary {
-    background: #ffbe0b;
-    color: #0a0a0a;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 28px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    cursor: pointer;
-    font-family: 'DM Mono', monospace;
-    transition: opacity 0.15s;
-  }
+  body { background: #0a0a0a; color: #f0f0f0; font-family: 'DM Mono', monospace; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; }
+  .card { background: #111; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2.5rem; max-width: 580px; width: 100%; box-shadow: 0 0 80px rgba(0,0,0,0.9); margin: auto; }
+  .card.wide { max-width: 680px; }
+  .label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: #ffbe0b; margin-bottom: 8px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; margin-bottom: 14px; line-height: 1.2; }
+  .subtitle { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.45); margin-bottom: 24px; }
+  .meta { display: flex; gap: 24px; font-size: 10px; letter-spacing: 0.12em; color: rgba(255,255,255,0.2); margin-bottom: 28px; }
+  .btn-primary { background: #ffbe0b; color: #0a0a0a; border: none; border-radius: 8px; padding: 12px 28px; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; font-family: 'DM Mono', monospace; transition: opacity 0.15s; }
   .btn-primary:hover { opacity: 0.85; }
-  .btn-ghost {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.4);
-    border-radius: 8px;
-    padding: 10px 20px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    font-family: 'DM Mono', monospace;
-    width: 100%;
-    margin-top: 20px;
-    transition: all 0.15s;
-  }
+  .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); border-radius: 8px; padding: 10px 20px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; font-family: 'DM Mono', monospace; width: 100%; margin-top: 12px; transition: all 0.15s; }
   .btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); }
-  .progress-bar {
-    height: 3px;
-    background: rgba(255,255,255,0.07);
-    border-radius: 2px;
-    margin-bottom: 28px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: #ffbe0b;
-    border-radius: 2px;
-    transition: width 0.4s ease;
-  }
-  .q-num {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: rgba(255,255,255,0.2);
-    margin-bottom: 14px;
-  }
-  .q-text {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 18px;
-    line-height: 1.55;
-    color: #fff;
-    margin-bottom: 30px;
-  }
+  .progress-bar { height: 3px; background: rgba(255,255,255,0.07); border-radius: 2px; margin-bottom: 28px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #ffbe0b; border-radius: 2px; transition: width 0.4s ease; }
+  .q-num { font-size: 10px; letter-spacing: 0.15em; color: rgba(255,255,255,0.2); margin-bottom: 14px; }
+  .q-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; line-height: 1.55; color: #fff; margin-bottom: 30px; }
   .options { display: flex; flex-direction: column; gap: 8px; }
-  .opt-btn {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 8px;
-    padding: 11px 16px;
-    color: rgba(255,255,255,0.6);
-    font-size: 12px;
-    cursor: pointer;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'DM Mono', monospace;
-    transition: all 0.15s;
-  }
+  .opt-btn { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 11px 16px; color: rgba(255,255,255,0.6); font-size: 12px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 12px; font-family: 'DM Mono', monospace; transition: all 0.15s; }
   .opt-btn:hover { border-color: rgba(255,190,11,0.5); background: rgba(255,190,11,0.06); color: #fff; }
-  .opt-dot {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 700;
-    flex-shrink: 0;
-  }
-  .back-btn {
-    background: none; border: none;
-    color: rgba(255,255,255,0.2);
-    font-size: 10px; letter-spacing: 0.12em;
-    cursor: pointer; margin-top: 18px;
-    font-family: 'DM Mono', monospace;
-    text-transform: uppercase;
-  }
+  .opt-dot { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+  .back-btn { background: none; border: none; color: rgba(255,255,255,0.2); font-size: 10px; letter-spacing: 0.12em; cursor: pointer; margin-top: 18px; font-family: 'DM Mono', monospace; text-transform: uppercase; }
   .back-btn:hover { color: rgba(255,255,255,0.5); }
-  .result-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
-  .result-type { font-family: 'Playfair Display', serif; font-size: 30px; color: #fff; }
-  .result-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; }
-  .result-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 28px; }
-  .bars { display: flex; flex-direction: column; gap: 7px; margin-top: 24px; }
+  .result-hero { border-radius: 12px; padding: 1.5rem; margin-bottom: 24px; border: 1px solid rgba(255,190,11,0.2); background: linear-gradient(135deg, rgba(255,190,11,0.07), rgba(255,190,11,0.02)); }
+  .result-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .result-type { font-family: 'Playfair Display', serif; font-size: 32px; color: #fff; }
+  .result-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; }
+  .result-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 14px; }
+  .result-tagline { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.75; border-left: 2px solid #ffbe0b; padding-left: 14px; font-style: italic; }
+  .section-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 12px; margin-top: 24px; }
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+  .insight-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 14px; }
+  .insight-box.strength { border-color: rgba(82,183,136,0.3); background: rgba(82,183,136,0.05); }
+  .insight-box.blind { border-color: rgba(230,57,70,0.3); background: rgba(230,57,70,0.05); }
+  .insight-box-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
+  .insight-box-label.green { color: #52b788; }
+  .insight-box-label.red { color: #e63946; }
+  .insight-box-text { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .type-card { border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; border: 1px solid; }
+  .type-card.primary { border-color: rgba(255,190,11,0.3); background: rgba(255,190,11,0.05); }
+  .type-card.secondary { border-color: rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); }
+  .type-card.lowest { border-color: rgba(255,255,255,0.05); background: rgba(255,255,255,0.01); opacity: 0.65; }
+  .type-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .type-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .type-card-title { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85); flex: 1; }
+  .type-card-score { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; }
+  .type-card-text { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.7; padding-left: 20px; }
+  .type-card.lowest .type-card-text { color: rgba(255,255,255,0.3); font-style: italic; }
+  .bars { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
   .bar-row { display: flex; align-items: center; gap: 10px; }
   .bar-label { width: 52px; font-size: 10px; color: rgba(255,255,255,0.3); flex-shrink: 0; }
   .bar-track { flex: 1; height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
   .bar-val { width: 20px; text-align: right; font-size: 10px; color: rgba(255,255,255,0.25); }
-  .centers {
-    margin-top: 22px;
-    padding: 14px 18px;
-    background: rgba(255,190,11,0.05);
-    border: 1px solid rgba(255,190,11,0.12);
-    border-radius: 10px;
-  }
+  .centers { margin-top: 4px; padding: 14px 18px; background: rgba(255,190,11,0.04); border: 1px solid rgba(255,190,11,0.12); border-radius: 10px; }
   .centers-title { font-size: 10px; letter-spacing: 0.12em; color: #ffbe0b; margin-bottom: 8px; text-transform: uppercase; }
   .center-row { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
   .center-row span { color: rgba(255,255,255,0.75); }
-  #spider-container { display: flex; justify-content: center; }
-  .legend { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; max-width: 400px; margin-left: auto; margin-right: auto; }
+  #spider-container { display: flex; justify-content: center; margin-bottom: 4px; }
+  .legend { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 4px; max-width: 460px; margin-left: auto; margin-right: auto; }
   .legend-item { display: flex; align-items: center; gap: 4px; }
   .legend-dot { width: 7px; height: 7px; border-radius: 50%; }
   .legend-text { font-size: 10px; color: rgba(255,255,255,0.35); }
+  .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 20px 0; }
   .hidden { display: none; }
 </style>
 </head>
@@ -180,12 +78,8 @@
   <div class="label">RHETI-Style Assessment</div>
   <h1>Discover Your<br>Enneagram Type</h1>
   <div class="subtitle">Answer 36 statements honestly. Rate how true each feels across your whole life — not just recently. There are no right or wrong answers.</div>
-  <div class="meta">
-    <span>36 QUESTIONS</span>
-    <span>~5 MIN</span>
-    <span>9 TYPES</span>
-  </div>
-  <button class="btn-primary" onclick="startTest()">Begin Assessment →</button>
+  <div class="meta"><span>36 QUESTIONS</span><span>~5 MIN</span><span>9 TYPES</span></div>
+  <button class="btn-primary" onclick="startTest()">Begin Assessment &rarr;</button>
 </div>
 
 <div id="screen-test" class="card hidden">
@@ -193,274 +87,244 @@
   <div class="q-num" id="q-num"></div>
   <div class="q-text" id="q-text"></div>
   <div class="options" id="options"></div>
-  <button class="back-btn" id="back-btn" onclick="goBack()">← Back</button>
+  <button class="back-btn" id="back-btn" onclick="goBack()">&larr; Back</button>
 </div>
 
 <div id="screen-result" class="card wide hidden">
-  <div class="label">Your Result</div>
-  <div class="result-header">
-    <div class="result-type" id="res-type"></div>
-    <div class="result-name" id="res-name"></div>
+  <div class="label">Your Enneagram Result</div>
+  <div class="result-hero" id="result-hero">
+    <div class="result-header">
+      <div class="result-type" id="res-type"></div>
+      <div class="result-name" id="res-name"></div>
+    </div>
+    <div class="result-desc" id="res-desc"></div>
+    <div class="result-tagline" id="res-tagline"></div>
   </div>
-  <div class="result-desc" id="res-desc"></div>
-  <div id="spider-container">
-    <canvas id="spider-canvas" width="300" height="300"></canvas>
-  </div>
+  <div class="insight-grid" id="insight-grid"></div>
+  <div class="section-title">Your Top Types &mdash; What They Say About You</div>
+  <div id="type-cards-top"></div>
+  <div class="divider"></div>
+  <div class="section-title">Radar &mdash; All 9 Types</div>
+  <div id="spider-container"><canvas id="spider-canvas" width="300" height="300"></canvas></div>
   <div class="legend" id="legend"></div>
+  <div class="section-title">Score Breakdown</div>
   <div class="bars" id="bars"></div>
+  <div class="section-title">Centers of Intelligence</div>
   <div class="centers" id="centers"></div>
-  <button class="btn-ghost" onclick="retake()">Retake Test</button>
+  <div class="divider"></div>
+  <div class="section-title">Least Likely &mdash; Probably Not You</div>
+  <div id="type-cards-low"></div>
+  <button class="btn-ghost" onclick="retake()">&circlearrowleft; Retake Test</button>
 </div>
 
 <script>
-const questions = [
-  { id:1,  text: "I feel a strong need to improve things and correct what is wrong.", type: 1 },
-  { id:2,  text: "I naturally anticipate what others need before they ask.", type: 2 },
-  { id:3,  text: "I focus intensely on achieving goals and being successful.", type: 3 },
-  { id:4,  text: "I often feel that something essential is missing from my life.", type: 4 },
-  { id:5,  text: "I prefer to observe and understand before getting involved.", type: 5 },
-  { id:6,  text: "I need to feel secure and test whether people are trustworthy.", type: 6 },
-  { id:7,  text: "I easily get excited about new ideas and possibilities.", type: 7 },
-  { id:8,  text: "I take charge naturally and don't like being controlled by others.", type: 8 },
-  { id:9,  text: "I try to avoid conflict and keep the peace around me.", type: 9 },
-  { id:10, text: "I hold myself to high standards and hate making mistakes.", type: 1 },
-  { id:11, text: "I find it hard to say no when people need help.", type: 2 },
-  { id:12, text: "I adjust how I present myself depending on who I'm with.", type: 3 },
-  { id:13, text: "I feel deeply, and my emotions can be intense and dramatic.", type: 4 },
-  { id:14, text: "I guard my privacy and need time alone to recharge.", type: 5 },
-  { id:15, text: "I often anticipate what could go wrong in a situation.", type: 6 },
-  { id:16, text: "I dislike dwelling on negative emotions or painful topics.", type: 7 },
-  { id:17, text: "I confront problems head-on and can be blunt with people.", type: 8 },
-  { id:18, text: "I struggle to know what I really want for myself.", type: 9 },
-  { id:19, text: "I feel uncomfortable when things are messy or out of order.", type: 1 },
-  { id:20, text: "I feel most fulfilled when I'm appreciated and needed by others.", type: 2 },
-  { id:21, text: "Being seen as competent and capable matters a lot to me.", type: 3 },
-  { id:22, text: "I feel most myself when I can express my unique perspective.", type: 4 },
-  { id:23, text: "I prefer depth over breadth — I'd rather know one thing deeply.", type: 5 },
-  { id:24, text: "I look for hidden motives and find it hard to fully trust people.", type: 6 },
-  { id:25, text: "I keep busy to avoid uncomfortable emotions.", type: 7 },
-  { id:26, text: "I find weakness in others (or myself) difficult to tolerate.", type: 8 },
-  { id:27, text: "I tend to go along with what others want to avoid disruption.", type: 9 },
-  { id:28, text: "I feel guilty when I'm not living up to my own principles.", type: 1 },
-  { id:29, text: "I give a lot to people but secretly hope they'll give back.", type: 2 },
-  { id:30, text: "Failure is deeply uncomfortable — I'd rather not try than fail publicly.", type: 3 },
-  { id:31, text: "I'm drawn to beauty, melancholy, and emotional depth in art.", type: 4 },
-  { id:32, text: "I'd rather gather information than make a premature decision.", type: 5 },
-  { id:33, text: "I seek reassurance from others when I'm facing uncertainty.", type: 6 },
-  { id:34, text: "I find ways to reframe difficult situations into something positive.", type: 7 },
-  { id:35, text: "I won't back down from a confrontation if I believe I'm right.", type: 8 },
-  { id:36, text: "I can lose myself in routines and forget what I truly care about.", type: 9 },
+var questions = [
+  {id:1,text:"I feel a strong need to improve things and correct what is wrong.",type:1},
+  {id:2,text:"I naturally anticipate what others need before they ask.",type:2},
+  {id:3,text:"I focus intensely on achieving goals and being successful.",type:3},
+  {id:4,text:"I often feel that something essential is missing from my life.",type:4},
+  {id:5,text:"I prefer to observe and understand before getting involved.",type:5},
+  {id:6,text:"I need to feel secure and test whether people are trustworthy.",type:6},
+  {id:7,text:"I easily get excited about new ideas and possibilities.",type:7},
+  {id:8,text:"I take charge naturally and don't like being controlled by others.",type:8},
+  {id:9,text:"I try to avoid conflict and keep the peace around me.",type:9},
+  {id:10,text:"I hold myself to high standards and hate making mistakes.",type:1},
+  {id:11,text:"I find it hard to say no when people need help.",type:2},
+  {id:12,text:"I adjust how I present myself depending on who I'm with.",type:3},
+  {id:13,text:"I feel deeply, and my emotions can be intense and dramatic.",type:4},
+  {id:14,text:"I guard my privacy and need time alone to recharge.",type:5},
+  {id:15,text:"I often anticipate what could go wrong in a situation.",type:6},
+  {id:16,text:"I dislike dwelling on negative emotions or painful topics.",type:7},
+  {id:17,text:"I confront problems head-on and can be blunt with people.",type:8},
+  {id:18,text:"I struggle to know what I really want for myself.",type:9},
+  {id:19,text:"I feel uncomfortable when things are messy or out of order.",type:1},
+  {id:20,text:"I feel most fulfilled when I'm appreciated and needed by others.",type:2},
+  {id:21,text:"Being seen as competent and capable matters a lot to me.",type:3},
+  {id:22,text:"I feel most myself when I can express my unique perspective.",type:4},
+  {id:23,text:"I prefer depth over breadth - I'd rather know one thing deeply.",type:5},
+  {id:24,text:"I look for hidden motives and find it hard to fully trust people.",type:6},
+  {id:25,text:"I keep busy to avoid uncomfortable emotions.",type:7},
+  {id:26,text:"I find weakness in others (or myself) difficult to tolerate.",type:8},
+  {id:27,text:"I tend to go along with what others want to avoid disruption.",type:9},
+  {id:28,text:"I feel guilty when I'm not living up to my own principles.",type:1},
+  {id:29,text:"I give a lot to people but secretly hope they'll give back.",type:2},
+  {id:30,text:"Failure is deeply uncomfortable - I'd rather not try than fail publicly.",type:3},
+  {id:31,text:"I'm drawn to beauty, melancholy, and emotional depth in art.",type:4},
+  {id:32,text:"I'd rather gather information than make a premature decision.",type:5},
+  {id:33,text:"I seek reassurance from others when I'm facing uncertainty.",type:6},
+  {id:34,text:"I find ways to reframe difficult situations into something positive.",type:7},
+  {id:35,text:"I won't back down from a confrontation if I believe I'm right.",type:8},
+  {id:36,text:"I can lose myself in routines and forget what I truly care about.",type:9}
 ];
 
-const typeNames = {
-  1:"The Reformer",2:"The Helper",3:"The Achiever",4:"The Individualist",
-  5:"The Investigator",6:"The Loyalist",7:"The Enthusiast",8:"The Challenger",9:"The Peacemaker"
+var typeNames = {1:"The Reformer",2:"The Helper",3:"The Achiever",4:"The Individualist",5:"The Investigator",6:"The Loyalist",7:"The Enthusiast",8:"The Challenger",9:"The Peacemaker"};
+var typeDescs = {1:"Principled, purposeful, self-controlled, and perfectionistic.",2:"Caring, interpersonal, generous, and people-pleasing.",3:"Success-oriented, adaptable, driven, and image-conscious.",4:"Sensitive, withdrawn, expressive, and dramatic.",5:"Intense, cerebral, perceptive, and secretive.",6:"Committed, security-oriented, anxious, and suspicious.",7:"Busy, fun-loving, spontaneous, and scattered.",8:"Powerful, dominating, self-confident, and confrontational.",9:"Easygoing, self-effacing, receptive, and reassuring."};
+var typeTaglines = {
+  1:"You carry an inner critic that pushes you toward excellence — but can make rest feel like failure. Your integrity and high standards are genuine gifts; the challenge is extending that grace to yourself.",
+  2:"You read a room instinctively and find deep meaning in being needed. Your warmth is real, but your own needs often go unspoken — even to yourself. Learning to receive is your growth edge.",
+  3:"You are wired for achievement and adapt effortlessly to what success looks like in any context. Your drive is magnetic, but beneath it lies a fear that you are only as worthy as your last win.",
+  4:"You experience life with uncommon depth and feel most alive when something is beautifully, achingly real. Your gift is authenticity — your trap is believing everyone else has something you fundamentally lack.",
+  5:"You are a careful, penetrating observer who needs to understand before acting. Your mind is your sanctuary; your challenge is trusting that you already know enough to step into the world.",
+  6:"You are loyal, perceptive, and quietly courageous — always scanning for what could go wrong so you can protect what matters. Your challenge is learning to trust your own judgment without constant external validation.",
+  7:"You move through the world with infectious enthusiasm and a talent for reframing almost anything as an adventure. Your challenge is sitting still long enough to let depth catch up with breadth.",
+  8:"You lead with intensity and protect those you care about with fierce loyalty. You would rather be too much than too little — but vulnerability, not strength, is what builds the connections you actually want.",
+  9:"You have a rare gift for seeing all sides and creating calm in chaos. Your challenge is that you can disappear into the preferences of others, forgetting to show up for your own life."
 };
-const typeDescs = {
-  1:"Principled, purposeful, self-controlled, and perfectionistic.",
-  2:"Caring, interpersonal, generous, and people-pleasing.",
-  3:"Success-oriented, adaptable, driven, and image-conscious.",
-  4:"Sensitive, withdrawn, expressive, and dramatic.",
-  5:"Intense, cerebral, perceptive, and secretive.",
-  6:"Committed, security-oriented, anxious, and suspicious.",
-  7:"Busy, fun-loving, spontaneous, and scattered.",
-  8:"Powerful, dominating, self-confident, and confrontational.",
-  9:"Easygoing, self-effacing, receptive, and reassuring."
+var typeStrengths = {1:"Principled, reliable, self-disciplined, honest",2:"Empathetic, generous, attuned, warm-hearted",3:"Driven, adaptable, confident, inspiring",4:"Creative, authentic, emotionally deep, original",5:"Perceptive, analytical, focused, innovative",6:"Loyal, responsible, witty, courageous under pressure",7:"Enthusiastic, spontaneous, optimistic, versatile",8:"Decisive, protective, direct, resourceful",9:"Receptive, supportive, patient, reassuring"};
+var typeBlindspots = {1:"Rigid self-criticism, intolerance of imperfection",2:"Suppressed own needs, covert expectation of reciprocity",3:"Confusing image with identity, fear of being nothing",4:"Envy, self-absorption, feeling permanently misunderstood",5:"Detachment, hoarding energy, analysis paralysis",6:"Chronic doubt, over-reliance on external reassurance",7:"Escapism, commitment avoidance, scattered energy",8:"Intimidation, vulnerability avoidance, excess",9:"Self-forgetting, passive resistance, decision paralysis"};
+var typeHighMeaning = {
+  1:"A high score here alongside your primary type suggests strong moral convictions and a desire for order. You likely hold yourself and others to clear standards of right and wrong.",
+  2:"A high score here means you are unusually attuned to others' emotional states. You may instinctively step into caretaker roles, even when no one asked.",
+  3:"A high secondary score here points to achievement-orientation running close beneath the surface. Image and competence matter to you, even if your primary driver is something else.",
+  4:"This secondary score suggests a rich inner emotional life and a deep need for authenticity. You likely resist being reduced to a category or a role.",
+  5:"A high score here means you process the world through understanding first. You likely need mental space and privacy to function at your best.",
+  6:"This strong secondary suggests loyalty and a vigilant mind — you plan for what could go wrong. Trust, once earned, is something you guard carefully.",
+  7:"A high secondary here points to a restless, future-oriented mind. You are drawn to possibilities and can reframe setbacks as detours rather than dead ends.",
+  8:"A strong secondary score here means you carry real intensity and a need for autonomy. You push back when you feel controlled or dismissed.",
+  9:"A high score here suggests a deep desire for inner and outer peace. You may find yourself absorbing others' energy — both their calm and their conflict."
 };
-const typeColors = {
-  1:"#e63946",2:"#f4a261",3:"#2a9d8f",4:"#9b5de5",
-  5:"#0096c7",6:"#f77f00",7:"#ffbe0b",8:"#d62828",9:"#52b788"
+var typeLowMeaning = {
+  1:"Very unlikely to be defined by perfectionism or a rigid inner critic. Rules and moral absolutes probably do not dominate your inner life.",
+  2:"Unlikely to be primarily motivated by being needed. Selfless giving and caretaking are probably not your default mode.",
+  3:"Not likely driven by image, status, or external achievement markers. The performance of success probably holds little appeal.",
+  4:"Unlikely to be defined by emotional intensity or a sense of being fundamentally different. You probably do not dwell in longing or melancholy.",
+  5:"Very unlikely to withdraw into the mind for safety. Extended solitude and intellectual detachment are probably not how you recharge.",
+  6:"Probably not driven by fear, doubt, or a need for security structures. You likely do not spend much energy anticipating worst-case scenarios.",
+  7:"Unlikely to escape into stimulation or fear commitment. Sitting with difficulty and staying in one place probably comes more naturally to you.",
+  8:"Not likely to lead with force or need to dominate. You probably do not feel compelled to assert control in ambiguous situations.",
+  9:"Unlikely to merge with others or avoid asserting yourself. Conflict probably does not destabilise you the way it would a true Nine."
 };
-const optColors = ["rgba(255,255,255,0.06)","rgba(255,190,11,0.18)","rgba(255,190,11,0.45)","#ffbe0b"];
-const optTextColors = ["rgba(255,255,255,0.4)","rgba(255,255,255,0.5)","#0a0a0a","#0a0a0a"];
+var typeColors = {1:"#e63946",2:"#f4a261",3:"#2a9d8f",4:"#9b5de5",5:"#0096c7",6:"#f77f00",7:"#ffbe0b",8:"#d62828",9:"#52b788"};
+var optColors = ["rgba(255,255,255,0.06)","rgba(255,190,11,0.18)","rgba(255,190,11,0.45)","#ffbe0b"];
+var optTextColors = ["rgba(255,255,255,0.4)","rgba(255,255,255,0.5)","#0a0a0a","#0a0a0a"];
 
-let answers = {};
-let current = 0;
+var answers = {}, current = 0;
 
 function show(id) {
-  ["screen-intro","screen-test","screen-result"].forEach(s => document.getElementById(s).classList.add("hidden"));
+  ["screen-intro","screen-test","screen-result"].forEach(function(s){ document.getElementById(s).classList.add("hidden"); });
   document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
+function startTest(){ current=0; answers={}; renderQuestion(); show("screen-test"); }
+function retake(){ startTest(); }
 
-function startTest() { current = 0; answers = {}; renderQuestion(); show("screen-test"); }
-function retake() { startTest(); }
-
-function renderQuestion() {
-  const q = questions[current];
-  const pct = (current / questions.length) * 100;
-  document.getElementById("progress-fill").style.width = pct + "%";
-  document.getElementById("q-num").textContent = "QUESTION " + (current+1) + " / " + questions.length;
-  document.getElementById("q-text").textContent = "\u201C" + q.text + "\u201D";
-  document.getElementById("back-btn").style.visibility = current > 0 ? "visible" : "hidden";
-
-  const opts = document.getElementById("options");
-  opts.innerHTML = "";
-  const labels = ["Not like me at all","Somewhat like me","Mostly like me","Very much like me"];
-  labels.forEach(function(label, i) {
-    const val = i + 1;
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    const dot = document.createElement("span");
-    dot.className = "opt-dot";
-    dot.style.background = optColors[i];
-    dot.style.color = optTextColors[i];
-    dot.textContent = val;
-    btn.appendChild(dot);
-    btn.appendChild(document.createTextNode(label));
-    btn.onclick = function() { selectAnswer(val); };
+function renderQuestion(){
+  var q = questions[current];
+  document.getElementById("progress-fill").style.width = (current/questions.length*100)+"%";
+  document.getElementById("q-num").textContent = "QUESTION "+(current+1)+" / "+questions.length;
+  document.getElementById("q-text").textContent = "“"+q.text+"”";
+  document.getElementById("back-btn").style.visibility = current>0?"visible":"hidden";
+  var opts = document.getElementById("options"); opts.innerHTML="";
+  ["Not like me at all","Somewhat like me","Mostly like me","Very much like me"].forEach(function(label,i){
+    var val=i+1, btn=document.createElement("button"); btn.className="opt-btn";
+    var dot=document.createElement("span"); dot.className="opt-dot"; dot.style.background=optColors[i]; dot.style.color=optTextColors[i]; dot.textContent=val;
+    btn.appendChild(dot); btn.appendChild(document.createTextNode(label));
+    btn.onclick=(function(v){ return function(){ selectAnswer(v); }; })(val);
     opts.appendChild(btn);
   });
 }
+function selectAnswer(val){
+  answers[questions[current].id]=val;
+  if(current+1<questions.length){ current++; renderQuestion(); } else { showResult(); }
+}
+function goBack(){ if(current>0){ current--; renderQuestion(); } }
 
-function selectAnswer(val) {
-  answers[questions[current].id] = val;
-  if (current + 1 < questions.length) { current++; renderQuestion(); }
-  else showResult();
+function computeScores(){
+  var s={}; for(var t=1;t<=9;t++) s[t]=0;
+  questions.forEach(function(q){ if(answers[q.id]) s[q.type]+=answers[q.id]; });
+  return s;
 }
 
-function goBack() { if (current > 0) { current--; renderQuestion(); } }
+function showResult(){
+  var scores=computeScores();
+  var sorted=Object.entries(scores).sort(function(a,b){ return b[1]-a[1]; });
+  var topType=+sorted[0][0], secondType=+sorted[1][0], thirdType=+sorted[2][0];
+  var lowestType=+sorted[8][0], secondLowest=+sorted[7][0];
 
-function computeScores() {
-  const scores = {};
-  for (let t = 1; t <= 9; t++) scores[t] = 0;
-  questions.forEach(function(q) { if (answers[q.id]) scores[q.type] += answers[q.id]; });
-  return scores;
-}
+  document.getElementById("res-type").textContent="Type "+topType;
+  document.getElementById("res-name").textContent=typeNames[topType];
+  document.getElementById("res-name").style.color=typeColors[topType];
+  document.getElementById("res-desc").textContent=typeDescs[topType];
+  document.getElementById("res-tagline").textContent=typeTaglines[topType];
 
-function showResult() {
-  const scores = computeScores();
-  const entries = Object.entries(scores);
-  const top = entries.reduce(function(a,b) { return +a[1] >= +b[1] ? a : b; });
-  const topType = +top[0];
+  var grid=document.getElementById("insight-grid"); grid.innerHTML="";
+  var sb=document.createElement("div"); sb.className="insight-box strength";
+  sb.innerHTML='<div class="insight-box-label green">Core Strengths</div><div class="insight-box-text">'+typeStrengths[topType]+'</div>';
+  var bb=document.createElement("div"); bb.className="insight-box blind";
+  bb.innerHTML='<div class="insight-box-label red">Blind Spots</div><div class="insight-box-text">'+typeBlindspots[topType]+'</div>';
+  grid.appendChild(sb); grid.appendChild(bb);
 
-  document.getElementById("res-type").textContent = "Type " + topType;
-  document.getElementById("res-name").textContent = typeNames[topType];
-  document.getElementById("res-name").style.color = typeColors[topType];
-  document.getElementById("res-desc").textContent = typeDescs[topType];
+  var topCards=document.getElementById("type-cards-top"); topCards.innerHTML="";
+  [[topType,"primary","Your dominant type"],[secondType,"secondary","Strong secondary"],[thirdType,"secondary","Notable influence"]].forEach(function(row){
+    var t=row[0],cls=row[1],badge=row[2];
+    var card=document.createElement("div"); card.className="type-card "+cls;
+    card.innerHTML='<div class="type-card-header"><div class="type-dot" style="background:'+typeColors[t]+'"></div><div class="type-card-title">Type '+t+' &mdash; '+typeNames[t]+'</div><div class="type-card-score">'+badge+' &middot; '+scores[t]+' pts</div></div><div class="type-card-text">'+(cls==="primary"?typeTaglines[t]:typeHighMeaning[t])+'</div>';
+    topCards.appendChild(card);
+  });
 
-  drawSpider(scores, topType);
-  drawLegend(scores, topType);
-  drawBars(scores);
-  drawCenters(scores);
+  drawSpider(scores,topType); drawLegend(scores); drawBars(scores); drawCenters(scores);
+
+  var lowCards=document.getElementById("type-cards-low"); lowCards.innerHTML="";
+  [[lowestType,"Very unlikely"],[secondLowest,"Unlikely"]].forEach(function(row){
+    var t=row[0],badge=row[1];
+    var card=document.createElement("div"); card.className="type-card lowest";
+    card.innerHTML='<div class="type-card-header"><div class="type-dot" style="background:'+typeColors[t]+';opacity:0.4"></div><div class="type-card-title" style="color:rgba(255,255,255,0.4)">Type '+t+' &mdash; '+typeNames[t]+'</div><div class="type-card-score">'+badge+' &middot; '+scores[t]+' pts</div></div><div class="type-card-text">'+typeLowMeaning[t]+'</div>';
+    lowCards.appendChild(card);
+  });
+
   show("screen-result");
 }
 
-function drawSpider(scores, topType) {
-  const canvas = document.getElementById("spider-canvas");
-  const ctx = canvas.getContext("2d");
-  const size = 300, cx = 150, cy = 150, radius = 105, max = 16;
-  const types = [1,2,3,4,5,6,7,8,9];
-  ctx.clearRect(0, 0, size, size);
-
-  function angle(i) { return (Math.PI * 2 * i / types.length) - Math.PI / 2; }
-  function pt(i, val) {
-    const r = (val / max) * radius;
-    return { x: cx + r * Math.cos(angle(i)), y: cy + r * Math.sin(angle(i)) };
-  }
-
-  [0.25, 0.5, 0.75, 1].forEach(function(level) {
+function drawSpider(scores,topType){
+  var canvas=document.getElementById("spider-canvas"), ctx=canvas.getContext("2d");
+  var size=300,cx=150,cy=150,radius=105,max=16;
+  var types=[1,2,3,4,5,6,7,8,9];
+  ctx.clearRect(0,0,size,size);
+  function ang(i){ return Math.PI*2*i/types.length - Math.PI/2; }
+  function pt(i,val){ var r=(val/max)*radius; return {x:cx+r*Math.cos(ang(i)),y:cy+r*Math.sin(ang(i))}; }
+  [0.25,0.5,0.75,1].forEach(function(lv){
     ctx.beginPath();
-    types.forEach(function(_, i) {
-      const a = angle(i), r = level * radius;
-      if (i === 0) ctx.moveTo(cx + r*Math.cos(a), cy + r*Math.sin(a));
-      else ctx.lineTo(cx + r*Math.cos(a), cy + r*Math.sin(a));
-    });
-    ctx.closePath();
-    ctx.strokeStyle = "rgba(255,255,255,0.07)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    types.forEach(function(_,i){ var a=ang(i),r=lv*radius; i===0?ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a)); });
+    ctx.closePath(); ctx.strokeStyle="rgba(255,255,255,0.07)"; ctx.lineWidth=1; ctx.stroke();
   });
-
-  types.forEach(function(_, i) {
-    const a = angle(i);
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + radius * Math.cos(a), cy + radius * Math.sin(a));
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  });
-
+  types.forEach(function(_,i){ var a=ang(i); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+radius*Math.cos(a),cy+radius*Math.sin(a)); ctx.strokeStyle="rgba(255,255,255,0.08)"; ctx.lineWidth=1; ctx.stroke(); });
   ctx.beginPath();
-  types.forEach(function(t, i) {
-    const p = pt(i, scores[t] || 0);
-    if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-  });
-  ctx.closePath();
-  ctx.fillStyle = "rgba(255,190,11,0.15)";
-  ctx.fill();
-  ctx.strokeStyle = "#ffbe0b";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  types.forEach(function(t, i) {
-    const p = pt(i, scores[t] || 0);
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, t === topType ? 7 : 4, 0, Math.PI * 2);
-    ctx.fillStyle = typeColors[t];
-    ctx.fill();
-    ctx.strokeStyle = "#0a0a0a";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    const a = angle(i), lr = radius + 22;
-    const lx = cx + lr * Math.cos(a), ly = cy + lr * Math.sin(a);
-    ctx.font = (t === topType ? "bold " : "") + "11px monospace";
-    ctx.fillStyle = t === topType ? typeColors[t] : "rgba(255,255,255,0.45)";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(t, lx, ly);
+  types.forEach(function(t,i){ var p=pt(i,scores[t]||0); i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y); });
+  ctx.closePath(); ctx.fillStyle="rgba(255,190,11,0.15)"; ctx.fill(); ctx.strokeStyle="#ffbe0b"; ctx.lineWidth=2; ctx.stroke();
+  types.forEach(function(t,i){
+    var p=pt(i,scores[t]||0); ctx.beginPath(); ctx.arc(p.x,p.y,t===topType?7:4,0,Math.PI*2); ctx.fillStyle=typeColors[t]; ctx.fill(); ctx.strokeStyle="#0a0a0a"; ctx.lineWidth=2; ctx.stroke();
+    var a=ang(i),lr=radius+22; ctx.font=(t===topType?"bold ":"")+"11px monospace"; ctx.fillStyle=t===topType?typeColors[t]:"rgba(255,255,255,0.45)"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(t,cx+lr*Math.cos(a),cy+lr*Math.sin(a));
   });
 }
 
-function drawLegend(scores, topType) {
-  const legend = document.getElementById("legend");
-  legend.innerHTML = "";
-  for (let t = 1; t <= 9; t++) {
-    const item = document.createElement("div");
-    item.className = "legend-item";
-    const dot = document.createElement("div");
-    dot.className = "legend-dot";
-    dot.style.background = typeColors[t];
-    const txt = document.createElement("span");
-    txt.className = "legend-text";
-    txt.textContent = t + ": " + scores[t];
-    item.appendChild(dot);
-    item.appendChild(txt);
-    legend.appendChild(item);
+function drawLegend(scores){
+  var legend=document.getElementById("legend"); legend.innerHTML="";
+  for(var t=1;t<=9;t++){
+    var item=document.createElement("div"); item.className="legend-item";
+    var dot=document.createElement("div"); dot.className="legend-dot"; dot.style.background=typeColors[t];
+    var txt=document.createElement("span"); txt.className="legend-text"; txt.textContent=t+": "+scores[t];
+    item.appendChild(dot); item.appendChild(txt); legend.appendChild(item);
   }
 }
 
-function drawBars(scores) {
-  const sorted = Object.entries(scores).sort(function(a,b) { return b[1]-a[1]; });
-  const bars = document.getElementById("bars");
-  bars.innerHTML = "";
-  sorted.forEach(function(entry) {
-    const t = entry[0], s = entry[1];
-    const row = document.createElement("div");
-    row.className = "bar-row";
-    row.innerHTML = '<div class="bar-label">Type ' + t + '</div>' +
-      '<div class="bar-track"><div class="bar-fill" style="width:0%;background:' + typeColors[t] + '" data-val="' + ((s/16)*100) + '"></div></div>' +
-      '<div class="bar-val">' + s + '</div>';
+function drawBars(scores){
+  var sorted=Object.entries(scores).sort(function(a,b){ return b[1]-a[1]; });
+  var bars=document.getElementById("bars"); bars.innerHTML="";
+  sorted.forEach(function(e){
+    var t=e[0],s=e[1],row=document.createElement("div"); row.className="bar-row";
+    row.innerHTML='<div class="bar-label">Type '+t+'</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:'+typeColors[t]+'" data-val="'+((s/16)*100)+'"></div></div><div class="bar-val">'+s+'</div>';
     bars.appendChild(row);
   });
-  setTimeout(function() {
-    document.querySelectorAll(".bar-fill").forEach(function(el) {
-      el.style.width = el.dataset.val + "%";
-    });
-  }, 50);
+  setTimeout(function(){ document.querySelectorAll(".bar-fill").forEach(function(el){ el.style.width=el.dataset.val+"%"; }); },50);
 }
 
-function drawCenters(scores) {
-  const centers = { Heart:[2,3,4], Head:[5,6,7], Body:[8,9,1] };
-  const el = document.getElementById("centers");
-  el.innerHTML = '<div class="centers-title">Centers of Intelligence</div>';
-  Object.entries(centers).forEach(function(entry) {
-    const name = entry[0], types = entry[1];
-    const total = types.reduce(function(a,t) { return a + (scores[t]||0); }, 0);
-    const row = document.createElement("div");
-    row.className = "center-row";
-    row.innerHTML = '<span>' + name + '</span> (types ' + types.join(", ") + '): ' + total + ' pts';
+function drawCenters(scores){
+  var centers={Heart:[2,3,4],Head:[5,6,7],Body:[8,9,1]};
+  var el=document.getElementById("centers"); el.innerHTML='<div class="centers-title">Centers of Intelligence</div>';
+  Object.entries(centers).forEach(function(e){
+    var name=e[0],types=e[1],total=types.reduce(function(a,t){ return a+(scores[t]||0); },0);
+    var row=document.createElement("div"); row.className="center-row";
+    row.innerHTML='<span>'+name+'</span> (types '+types.join(", ")+'): '+total+' pts';
     el.appendChild(row);
   });
 }
